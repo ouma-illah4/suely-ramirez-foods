@@ -1,0 +1,388 @@
+:root {
+  --bg: #111;
+  --card-bg: #222;
+  --text: #fff;
+  --subtext: #ccc;
+  --accent: gold;
+  --danger: #d33;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #111;
+  color: #fff;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Page setup with slide transitions */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  background: rgba(17,17,17,0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  transition: transform 0.6s ease;
+  transform: translateX(100%);
+  padding: 1rem;
+  z-index: 1;
+}
+
+.page.active {
+  transform: translateX(0);
+  overflow-y: auto;                  /* enable vertical scrolling */
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  padding-bottom: 120px;             /* space for footer & arrows */
+}
+
+.page.slide-left {
+  transform: translateX(-100%);
+}
+
+/* Background logo parallax layer */
+.background-logo {
+  position: fixed;
+  inset: 0;
+  background: url('images/logo.jpg') center center no-repeat;
+  background-size: contain;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateX(0);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* Headings */
+header {
+  margin-top: 1rem;
+  z-index: 2;
+}
+header h1, header h2 {
+  font-size: 1.8rem;
+  color: gold;
+}
+.motto {
+  font-style: italic;
+  color: #ccc;
+  margin-bottom: 1.5rem;
+}
+
+h1, h2, h3, p, button, .card {
+  margin-bottom: 0.6rem;
+}
+
+
+/* Offers banner */
+.offers-banner {
+  background: linear-gradient(90deg, gold, orange);
+  color: #111;
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  font-size: 1.1rem;
+  display: inline-block;
+  text-align: center;
+  box-shadow: 0 0 10px gold;
+  animation: bannerPulse 3s infinite;
+  z-index: 3;
+}
+@keyframes bannerPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 10px gold; }
+  50% { transform: scale(1.05); box-shadow: 0 0 25px orange; }
+}
+@media (max-width: 600px) {
+  .offers-banner {
+    font-size: 1rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  z-index: 3;
+}
+
+.filter-btn {
+  background: #222;
+  color: gold;
+  border: 1px solid gold;
+  border-radius: 20px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: gold;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card img {
+    height: 100px;
+  }
+}
+
+
+/* Food cards */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  z-index: 2;
+}
+
+.card {
+  background: #222;
+  border-radius: 10px;
+  padding: 0.5rem;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  height: 120px;
+  object-fit: cover;
+}
+
+.skeleton {
+  height: 150px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #222, #333, #222);
+  background-size: 200%;
+  animation: shimmer 1.5s infinite;
+}
+
+.pressed {
+  transform: scale(0.92);
+  filter: brightness(0.85);
+  transition: transform 0.1s, filter0.1s;
+}
+
+.card h3 {
+  color: gold;
+  margin: 0.3rem 0;
+}
+
+.card p {
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+/* Offers highlight */
+.offer-old {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 5px;
+}
+
+.offer-new {
+  color: gold;
+  font-weight: bold;
+}
+
+.offer-card {
+  border: 2px solid gold;
+  animation: glow 1.5s infinite;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px gold; }
+  50% { box-shadow: 0 0 20px gold; }
+  100% { box-shadow: 0 0 5px gold; }
+}
+
+/* Order Section */
+.order-section {
+  margin-top: 1.5rem;
+  width: 90%;
+  max-width: 400px;
+  background: #222;
+  padding: 1rem;
+  border-radius: 10px;
+  z-index: 2;
+  box-shadow: 0 0px 8px rgba(0,0,0,0.6);
+}
+
+.order-section h3 {
+  color: gold;
+  margin-bottom: 0.5rem;
+}
+
+#order-list {
+  list-style: none;
+  margin-bottom: 0.5rem;
+}
+
+#order-list li {
+  color: #ccc;
+  padding: 0.3rem 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+#order-total {
+  font-weight: bold;
+  color: gold;
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+  position: sticky;
+  bottom: 0;
+  font-size: 0.9rem;
+  color: #aaa;
+  z-index: 2;
+  background: rgba(17,17,17,0.95);
+  padding: 0.5rem 0;
+}
+
+/* Arrows */
+.arrow {
+  position: absolute;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  background: gold;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  width: 45px;
+  height: 45px;
+  color: #111;
+  cursor: pointer;
+  transition: transform 0.3s;
+  z-index: 3;
+}
+
+.arrow.left {
+  left: 1.2rem;
+  right: auto;
+}
+
+.arrow:hover {
+  transform: scale(1.1);
+}
+
+/* Back page content */
+.back-content {
+  margin-top: 2rem;
+  z-index: 2;
+  text-align: left;
+  width: 90%;
+  max-width: 400px;
+}
+
+.back-content h3 {
+  color: gold;
+  margin-bottom: 0.3rem;
+}
+
+textarea {
+  width: 100%;
+  height: 80px;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  resize: none;
+}
+
+.btn {
+  background: gold;
+  color: #111;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn, .filter-btn {
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+
+.pressed {
+  transform: scale(0.92);
+  filter: brightness(0.85);
+}
+
+.btn:active {
+  transform: scale(0.95);
+  filter: brightness(0.85);
+}
+
+
+.logout-btn {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+/* Small logo top-left */
+.bg-logo {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 60px;
+  height: auto;
+  object-fit: contain;
+  opacity: 1;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+}
+
+*, *::before, *::after {
+  transition: all .25s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
